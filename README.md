@@ -1,8 +1,23 @@
-# 🚀 megastreamer (v0.1 to v0.5)
+# 🚀 megastreamer (v0.1 to v0.6)
 
 An advanced, secure, and lightning-fast **Mega.nz** and **Google Drive** streaming client natively built as a Kodi Video Addon.
 
-With `megastreamer`, you can access, stream, and automatically decrypt both **public Mega links** and your **private Mega and Google Drive cloud storage** directly inside Kodi, without downloading them first.
+With `megastreamer`, you can access, stream, and automatically decrypt both **public GoFile/Mega links** and your **private Mega and Google Drive cloud storage** directly inside Kodi, without downloading them first.
+
+---
+
+## What's New in Version 0.6
+
+Version 0.6 introduces a frictionless Local Link Transfer system (mobile coupling).
+
+### 1. Zero-Click Automated Local Link Transfer
+The Link-Transfer feature has been restructured to offer a completely zero-click experience:
+* **Frictionless Workflow**: Scan the on-screen QR code with your mobile device, enter or upload your links, and tap send.
+* **Auto-Import**: Kodi automatically detects the sent links, updates the display status, closes the overlay, and imports the links into the local database without requiring futher interaction.
+
+### 2. GoFile-hickup and nested MEGA folders
+* **Improved Resiliency**
+
 
 ---
 
