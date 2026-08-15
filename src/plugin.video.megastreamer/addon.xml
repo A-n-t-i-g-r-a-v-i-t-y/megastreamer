@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="plugin.video.megastreamer" name="megastreamer" version="0.6.1" provider-name="an(t)ēˈɡravədē">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.requests" version="2.12.4"/>
+        <import addon="script.module.pycryptodome" version="3.4.3"/>
+        <import addon="script.module.bottle" version="0.12.18"/>
+    </requires>
+    <extension point="xbmc.python.module" library="lib" />
+    <extension point="xbmc.python.pluginsource" library="lib/default.py">
+        <provides>video</provides>
+    </extension>
+    <extension point="xbmc.service" library="lib/megastreamer/service.py" />
+    <extension point="xbmc.addon.metadata">
+        <summary lang="en">High-performance cloud media streamer for Mega.nz and GoFile.io</summary>
+        <summary lang="de">Leistungsstarker Cloud-Medienstreamer für Mega.nz und GoFile.io</summary>
+
+        <description lang="en">Streams media content directly from Mega.nz and GoFile.io cloud storage. Features intelligent local quota tracking with Cloudflare Worker proxying, and a bulletproof dynamic GoFile salt extraction and verification routine with self-healing capabilities.</description>
+        <description lang="de">Streamt Medieninhalte direkt aus den Cloud-Speichern von Mega.nz und GoFile.io. Bietet intelligentes lokales Quoten-Tracking mit Cloudflare-Worker-Proxying sowie ein absolut ausfallsicheres, dynamisches GoFile-Salz-Selbstheilungs- und Validierungssystem.</description>
+        <disclaimer lang="en">This addon is not created by, affiliated with, or supported by Mega.nz or GoFile.io</disclaimer>
+        <disclaimer lang="de">Dieses Addon wurde nicht von Mega.nz oder GoFile.io erstellt, steht in keiner Verbindung mit ihnen und wird nicht von ihnen unterstützt.</disclaimer>
+        <platform>all</platform>
+        <language>en</language>
+        <license>GPLv3</license>
+        <forum>https://prohardver.hu/tema/kodi_xbmc_kiegeszito_magyar_nyelvu_online_filmekhe/hsz_1-50.html</forum>
+        <website></website>
+        <email></email>
+        <source>...</source>
+        <news></news>
+        <assets>
+            <icon>icon.png</icon>
+        </assets>
+    </extension>
+</addon>

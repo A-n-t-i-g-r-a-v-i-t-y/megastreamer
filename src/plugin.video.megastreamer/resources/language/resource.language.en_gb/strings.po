@@ -1,0 +1,414 @@
+# Kodi Media Center language file
+# Addon Name: megastreamer
+# Addon id: plugin.video.megastreamer
+# Addon Provider: an(t)ēˈɡravədē
+msgid ""
+msgstr ""
+"Project-Id-Version: plugin.video.megastreamer\n"
+"Report-Msgid-Bugs-To: https://github.com/movieshark\n"
+"POT-Creation-Date: 2026-05-22 12:00+0000\n"
+"PO-Revision-Date: 2026-05-22 12:00+0000\n"
+"Last-Translator: an(t)ēˈɡravədē\n"
+"Language-Team: English\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgctxt "#30001"
+msgid "General"
+msgstr ""
+
+msgctxt "#30002"
+msgid "localhost"
+msgstr ""
+
+msgctxt "#30003"
+msgid "Minimum Web Port"
+msgstr ""
+
+msgctxt "#30004"
+msgid "Maximum Web Port"
+msgstr ""
+
+msgctxt "#30005"
+msgid "Mega SID"
+msgstr ""
+
+msgctxt "#30006"
+msgid "Mega Email"
+msgstr ""
+
+msgctxt "#30007"
+msgid "Mega Password"
+msgstr ""
+
+msgctxt "#30009"
+msgid "Mega-Accounts"
+msgstr ""
+
+msgctxt "#30010"
+msgid "Active Account for Browsing"
+msgstr ""
+
+msgctxt "#30011"
+msgid "Account 1"
+msgstr ""
+
+msgctxt "#30012"
+msgid "Account 2"
+msgstr ""
+
+msgctxt "#30013"
+msgid "Account 3"
+msgstr ""
+
+msgctxt "#30014"
+msgid "Account 4"
+msgstr ""
+
+msgctxt "#30015"
+msgid "Account 5"
+msgstr ""
+
+msgctxt "#30016"
+msgid "Primary Streaming Account"
+msgstr ""
+
+msgctxt "#30021"
+msgid "Import MEGA Link/Folder"
+msgstr ""
+
+msgctxt "#30022"
+msgid "Enter MEGA URL (file or folder):"
+msgstr ""
+
+msgctxt "#30023"
+msgid "Imported MEGA Links & Folders"
+msgstr ""
+
+msgctxt "#30024"
+msgid "Play all files in folder (Playlist)"
+msgstr ""
+
+msgctxt "#30025"
+msgid "Remove Import"
+msgstr ""
+
+msgctxt "#30026"
+msgid "Link successfully imported."
+msgstr ""
+
+msgctxt "#30027"
+msgid "Invalid MEGA Link."
+msgstr ""
+
+msgctxt "#30028"
+msgid "Manage active playlist"
+msgstr ""
+
+msgctxt "#30029"
+msgid "Saved playlists"
+msgstr ""
+
+msgctxt "#30030"
+msgid "Save active playlist"
+msgstr ""
+
+msgctxt "#30031"
+msgid "Clear active playlist"
+msgstr ""
+
+msgctxt "#30032"
+msgid "Sort by Name"
+msgstr ""
+
+msgctxt "#30033"
+msgid "Sort by Folder"
+msgstr ""
+
+msgctxt "#30034"
+msgid "Filter active view"
+msgstr ""
+
+msgctxt "#30035"
+msgid "Remove from playlist"
+msgstr ""
+
+msgctxt "#30036"
+msgid "Enter playlist name:"
+msgstr ""
+
+msgctxt "#30037"
+msgid "Playlist successfully saved."
+msgstr ""
+
+msgctxt "#30038"
+msgid "Delete"
+msgstr ""
+
+msgctxt "#30039"
+msgid "Playlist loaded. Do you want to play it?"
+msgstr ""
+
+msgctxt "#30040"
+msgid "My MEGA Cloud Drive"
+msgstr ""
+
+msgctxt "#30041"
+msgid "Import MEGA Link/Folder from Clipboard"
+msgstr ""
+
+msgctxt "#30042"
+msgid "Import MEGA Links from text file"
+msgstr ""
+
+msgctxt "#30043"
+msgid "Select links file"
+msgstr ""
+
+msgctxt "#30044"
+msgid "No valid MEGA link found in clipboard."
+msgstr ""
+
+msgctxt "#30045"
+msgid "Successfully imported {0} links."
+msgstr ""
+
+msgctxt "#30046"
+msgid "Rename Import"
+msgstr ""
+
+msgctxt "#30047"
+msgid "Enter new name:"
+msgstr ""
+
+msgctxt "#30050"
+msgid "Enhancements"
+msgstr ""
+
+msgctxt "#30051"
+msgid "Cloudflare Worker"
+msgstr ""
+
+msgctxt "#30052"
+msgid "Worker URL"
+msgstr ""
+
+msgctxt "#30053"
+msgid "Force Cloudflare Worker"
+msgstr ""
+
+msgctxt "#30060"
+msgid "Google Drive"
+msgstr ""
+
+msgctxt "#30061"
+msgid "Enable Google Drive"
+msgstr ""
+
+msgctxt "#30062"
+msgid "Custom Client ID"
+msgstr ""
+
+msgctxt "#30063"
+msgid "Custom Client Secret"
+msgstr ""
+
+msgctxt "#30064"
+msgid "Connect Google Drive Account..."
+msgstr ""
+
+msgctxt "#30065"
+msgid "Disconnect Google Drive Account"
+msgstr ""
+
+msgctxt "#30066"
+msgid "Google Drive connected successfully."
+msgstr ""
+
+msgctxt "#30067"
+msgid "Google Drive disconnected."
+msgstr ""
+
+msgctxt "#30068"
+msgid "My Google Drive"
+msgstr ""
+
+msgctxt "#30070"
+msgid "Buffer Cache Size (MB)"
+msgstr ""
+
+msgctxt "#30071"
+msgid "Buffer Cache Size in MB (0 = Disabled)"
+msgstr ""
+
+msgctxt "#30075"
+msgid "Enable Browsing"
+msgstr ""
+
+msgctxt "#30076"
+msgid "Account Custom Name"
+msgstr ""
+
+msgctxt "#30080"
+msgid "Debrid Services"
+msgstr ""
+
+msgctxt "#30081"
+msgid "Enable Real-Debrid"
+msgstr ""
+
+msgctxt "#30082"
+msgid "Enable Premiumize.me"
+msgstr ""
+
+msgctxt "#30083"
+msgid "Enable AllDebrid"
+msgstr ""
+
+msgctxt "#30084"
+msgid "Enable EasyDebrid"
+msgstr ""
+
+msgctxt "#30085"
+msgid "Enable Offcloud"
+msgstr ""
+
+msgctxt "#30086"
+msgid "Connect Account..."
+msgstr ""
+
+msgctxt "#30087"
+msgid "Disconnect Account"
+msgstr ""
+
+msgctxt "#30088"
+msgid "Enter API Key:"
+msgstr ""
+
+msgctxt "#30089"
+msgid "EasyDebrid Key"
+msgstr ""
+
+msgctxt "#30090"
+msgid "Offcloud Key"
+msgstr ""
+
+msgctxt "#30100"
+msgid "Playback Resume & Playlists"
+msgstr ""
+
+msgctxt "#30101"
+msgid "Enable Bookmarks (Resume)"
+msgstr ""
+
+msgctxt "#30102"
+msgid "Auto-Resume without Prompting"
+msgstr ""
+
+msgctxt "#30103"
+msgid "Resume playback"
+msgstr ""
+
+msgctxt "#30104"
+msgid "Resume playback from %s?"
+msgstr ""
+
+msgctxt "#30105"
+msgid "Start from beginning"
+msgstr ""
+
+msgctxt "#30120"
+msgid "GoFile API-Token"
+msgstr ""
+
+msgctxt "#30121"
+msgid "GoFile API-Token (Optional for Premium/Stability)"
+msgstr ""
+
+msgctxt "#30122"
+msgid "GoFile Cloud Drive"
+msgstr ""
+
+msgctxt "#30123"
+msgid "Enable GoFile Cloud Drive"
+msgstr ""
+
+msgctxt "#30124"
+msgid "[COLOR green]+ GoFile Folder[/COLOR]"
+msgstr ""
+
+msgctxt "#30125"
+msgid "Enter GoFile Link or Folder ID (e.g. d/w8OklL - 'https://gofile.io/' can be omitted):"
+msgstr ""
+
+msgctxt "#30126"
+msgid "Remove folder"
+msgstr ""
+
+msgctxt "#30127"
+msgid "GoFile Folder added"
+msgstr ""
+
+msgctxt "#30128"
+msgid "GoFile Custom Salt (Optional)"
+msgstr ""
+
+msgctxt "#30200"
+msgid "MegaStreamer Link-Transfer"
+msgstr ""
+
+msgctxt "#30201"
+msgid "Scan QR code with your mobile"
+msgstr ""
+
+msgctxt "#30202"
+msgid "or open in browser:"
+msgstr ""
+
+msgctxt "#30203"
+msgid "Preview of received links / text:"
+msgstr ""
+
+msgctxt "#30204"
+msgid "Waiting for connection and text input on mobile..."
+msgstr ""
+
+msgctxt "#30205"
+msgid "1. Scan the QR code or open the link on your mobile.\n2. Enter links & tap Send.\n3. Kodi will process the links automatically!"
+msgstr ""
+
+msgctxt "#30206"
+msgid "Press [ Back ] or [ Escape ] to cancel"
+msgstr ""
+
+msgctxt "#30207"
+msgid "Links received! Importing automatically in 2 seconds..."
+msgstr ""
+
+msgctxt "#30208"
+msgid "Generating QR code..."
+msgstr ""
+
+msgctxt "#30209"
+msgid "{0} MEGA link(s) successfully imported."
+msgstr ""
+
+msgctxt "#30210"
+msgid "{0} GoFile folder(s) successfully imported."
+msgstr ""
+
+msgctxt "#30211"
+msgid "No new links found (they might have been imported already)."
+msgstr ""
+
+msgctxt "#30212"
+msgid "Import completed"
+msgstr ""
+
+msgctxt "#30213"
+msgid "Import error"
+msgstr ""
+
