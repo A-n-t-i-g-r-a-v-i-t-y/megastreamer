@@ -1041,10 +1041,14 @@ def handle_resume_prompt(addon, name):
         btn_start = addon.getLocalizedString(30105) or "Start from beginning"
         btn_cancel = addon.getLocalizedString(30025) or "Cancel"
         
-        choice = dialog.yesnocanback(title, msg, btn_start, btn_resume, btn_cancel)
-        if choice == 1 or choice is True:
+        choice = dialog.select(
+            f"{title} — {msg}",
+            [btn_resume, btn_start, btn_cancel],
+            preselect=0
+        )
+        if choice == 0:
             return time_seconds
-        elif choice == 0 or choice is False:
+        elif choice == 1:
             bookmarks.delete_bookmark(name)
             return 0
         else:

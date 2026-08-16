@@ -4,7 +4,7 @@ set -eu
 repo_dir=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 source_dir="$repo_dir/src/plugin.video.megastreamer"
 output_dir="$repo_dir/dist"
-output_file="$output_dir/plugin.video.megastreamer_0.6.3-sidecar-subs.zip"
+output_file="$output_dir/plugin.video.megastreamer_0.6.4-sidecar-subs.zip"
 
 mkdir -p "$output_dir"
 rm -f "$output_file"
