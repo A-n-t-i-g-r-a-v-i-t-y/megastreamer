@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GoFile Desalinator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #05050a;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --primary: #00d2ff;
+            --primary-glow: rgba(0, 210, 255, 0.4);
+            --secondary: #7f00ff;
+            --secondary-glow: rgba(127, 0, 255, 0.4);
+            --text-color: #f3f4f6;
+            --text-muted: #858997;
+            --success: #00f2fe;
+            --machine-bg: rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Gradients */
+        .ambient-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(160px);
+            z-index: 0;
+            opacity: 0.12;
+            pointer-events: none;
+            animation: float 20s infinite alternate;
+        }
+
+        .glow-1 {
+            background: var(--primary);
+            top: -150px;
+            left: -150px;
+        }
+
+        .glow-2 {
+            background: var(--secondary);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            padding: 20px;
+            z-index: 10;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            padding: 45px 40px;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        h1 {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.5;
+        }
+
+        /* Drag & Drop Area */
+        .dropzone {
+            border: 2px dashed rgba(255, 255, 255, 0.12);
+            border-radius: 20px;
+            padding: 50px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(255, 255, 255, 0.005);
+            position: relative;
+        }
+
+        .dropzone.hidden {
+            display: none !important;
+        }
+
+        .dropzone:hover, .dropzone.dragover {
+            border-color: var(--primary);
+            background: rgba(0, 210, 255, 0.02);
+            box-shadow: 0 15px 30px rgba(0, 210, 255, 0.03), inset 0 0 20px rgba(0, 210, 255, 0.02);
+            transform: translateY(-2px);
+        }
+
+        .dropzone svg {
+            width: 56px;
+            height: 56px;
+            fill: none;
+            stroke: var(--text-muted);
+            stroke-width: 1.25;
+            margin-bottom: 18px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .dropzone:hover svg, .dropzone.dragover svg {
+            stroke: var(--primary);
+            transform: translateY(-5px) scale(1.05);
+            filter: drop-shadow(0 0 8px var(--primary-glow));
+        }
+
+        .dropzone-text {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 6px;
+        }
+
+        .dropzone-subtext {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* 🧪 THE DESALINATION MACHINE ANIMATION */
+        .machine-wrapper {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            margin: 20px 0;
+            width: 100%;
+        }
+
+        .machine-wrapper.active {
+            display: flex;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .machine-chamber {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 180px;
+            background: var(--machine-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            position: relative;
+            box-shadow: inset 0 5px 15px rgba(0,0,0,0.6);
+        }
+
+        /* Tube 1: Salty Water Input */
+        .beaker {
+            width: 60px;
+            height: 100px;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .liquid-salty {
+            width: 100%;
+            height: 80%;
+            background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+            position: relative;
+            animation: drainLiquid 4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+        }
+
+        /* Pipeline */
+        .pipeline {
+            flex-grow: 1;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pipeline-flow {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, #00d2ff, transparent);
+            animation: flowPipe 1.5s infinite linear;
+        }
+
+        /* Filter Core */
+        .filter-core {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(127, 0, 255, 0.2) 0%, rgba(0, 0, 0, 0.8) 100%);
+            border: 2px solid var(--secondary);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 0 20px var(--secondary-glow);
+            position: relative;
+            animation: pulseFilter 1s infinite alternate;
+        }
+
+        .filter-membrane {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px dashed var(--primary);
+            animation: rotateMembrane 3s infinite linear;
+        }
+
+        /* Crystal Chamber Output */
+        .crystal-chamber {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .salt-crystal {
+            width: 20px;
+            height: 20px;
+            background: #fff;
+            transform: rotate(45deg) scale(0);
+            box-shadow: 0 0 25px #fff, 0 0 50px var(--primary);
+            animation: crystallize 4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+            position: relative;
+        }
+
+        /* Keyframes */
+        @keyframes drainLiquid {
+            0% { height: 80%; }
+            100% { height: 5%; }
+        }
+
+        @keyframes flowPipe {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes pulseFilter {
+            0% { transform: scale(0.95); box-shadow: 0 0 15px var(--secondary-glow); }
+            100% { transform: scale(1.05); box-shadow: 0 0 30px var(--secondary-glow), 0 0 10px var(--primary-glow); }
+        }
+
+        @keyframes rotateMembrane {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes crystallize {
+            0% { transform: rotate(45deg) scale(0); opacity: 0; }
+            40% { transform: rotate(45deg) scale(0.5); opacity: 0.5; }
+            80% { transform: rotate(45deg) scale(1.3); opacity: 1; }
+            100% { transform: rotate(45deg) scale(1); opacity: 1; filter: drop-shadow(0 0 15px #fff); }
+        }
+
+        .status-text {
+            font-size: 0.95rem;
+            color: var(--text-color);
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.5px;
+            min-height: 24px;
+        }
+
+        /* Result Panel */
+        .result-panel {
+            margin-top: 20px;
+            display: none;
+            opacity: 0;
+            transform: translateY(15px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .result-panel.visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .result-header {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .salt-display-wrapper {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.6);
+            transition: all 0.3s ease;
+        }
+
+        .salt-display {
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(0, 210, 255, 0.35);
+        }
+
+        .btn-copy {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-color);
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-copy:hover {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #000;
+            font-weight: 700;
+            box-shadow: 0 0 20px var(--primary-glow);
+            transform: scale(1.02);
+        }
+
+        /* Console Output log */
+        .console-log {
+            margin-top: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            border-radius: 14px;
+            padding: 18px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            max-height: 120px;
+            overflow-y: auto;
+            color: #10b981;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.4);
+        }
+
+        .console-line {
+            margin-bottom: 6px;
+            line-height: 1.5;
+        }
+
+        .console-line.error { color: #f43f5e; }
+        .console-line.info { color: #60a5fa; }
+
+        /* Custom copy alert */
+        .toast {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%) translateY(120px);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            box-shadow: 0 15px 30px rgba(0, 210, 255, 0.2);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            opacity: 0;
+            z-index: 100;
+            letter-spacing: 0.5px;
+        }
+
+        .toast.visible {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .card { padding: 30px 20px; }
+            h1 { font-size: 1.8rem; }
+            .machine-chamber { padding: 15px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+
+    <div class="container">
+        <div class="card">
+            <header>
+                <h1>GoFile Desalinator</h1>
+                <p class="subtitle">Extract pure, verified salt code instantly by feeding the desalinator your local <code>wt.js</code> or <code>wt.obf.js</code> file.</p>
+            </header>
+
+            <!-- Dropzone Input -->
+            <div class="dropzone" id="dropzone">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 16V8M12 8L9 11M12 8L15 11M20 12A8 8 0 114 12A8 8 0 0120 12Z" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="dropzone-text">Drop wt.js or wt.obf.js here</div>
+                <div class="dropzone-subtext">or click to browse local files</div>
+                <input type="file" id="file-input" accept=".js">
+            </div>
+
+            <!-- Desalination Machine Processing -->
+            <div class="machine-wrapper" id="machine-wrapper">
+                <div class="machine-chamber">
+                    <!-- Saltwater Input -->
+                    <div class="beaker">
+                        <div class="liquid-salty"></div>
+                    </div>
+                    
+                    <!-- Pipeline Left -->
+                    <div class="pipeline">
+                        <div class="pipeline-flow"></div>
+                    </div>
+                    
+                    <!-- Active Membrane Filter -->
+                    <div class="filter-core">
+                        <div class="filter-membrane"></div>
+                    </div>
+                    
+                    <!-- Pipeline Right -->
+                    <div class="pipeline">
+                        <div class="pipeline-flow" style="animation-delay: 0.5s;"></div>
+                    </div>
+                    
+                    <!-- Purified Crystal Chamber -->
+                    <div class="crystal-chamber">
+                        <div class="salt-crystal"></div>
+                    </div>
+                </div>
+                <div class="status-text" id="status-text">Intaking saline sample...</div>
+            </div>
+
+            <!-- Final Purified Result -->
+            <div class="result-panel" id="result-panel">
+                <div class="result-header">✨ Pure Crystal Salt Extracted ✨</div>
+                <div class="salt-display-wrapper">
+                    <span class="salt-display" id="salt-display">---------</span>
+                    <button class="btn-copy" id="btn-copy">
+                        <svg style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                        Copy Salt
+                    </button>
+                </div>
+            </div>
+
+            <!-- Console Log Details -->
+            <div class="console-log" id="console-log">
+                <div class="console-line info">[System] Desalinator idle. Waiting for raw GoFile script...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Copied salt token successfully to clipboard!</div>
+
+    <script>
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('file-input');
+        const machineWrapper = document.getElementById('machine-wrapper');
+        const statusText = document.getElementById('status-text');
+        const resultPanel = document.getElementById('result-panel');
+        const saltDisplay = document.getElementById('salt-display');
+        const btnCopy = document.getElementById('btn-copy');
+        const consoleLog = document.getElementById('console-log');
+        const toast = document.getElementById('toast');
+
+        function log(message, type = '') {
+            const line = document.createElement('div');
+            line.className = `console-line ${type}`;
+            line.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            consoleLog.appendChild(line);
+            consoleLog.scrollTop = consoleLog.scrollHeight;
+        }
+
+        dropzone.addEventListener('click', () => fileInput.click());
+        
+        dropzone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropzone.classList.add('dragover');
+        });
+
+        dropzone.addEventListener('dragleave', () => {
+            dropzone.classList.remove('dragover');
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropzone.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFile(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFile(e.target.files[0]);
+            }
+        });
+
+        btnCopy.addEventListener('click', () => {
+            const salt = saltDisplay.textContent;
+            if (salt && salt !== '---------') {
+                navigator.clipboard.writeText(salt).then(() => {
+                    toast.classList.add('visible');
+                    setTimeout(() => {
+                        toast.classList.remove('visible');
+                    }, 2000);
+                });
+            }
+        });
+
+        function handleFile(file) {
+            // Strictly check if it's a JS file
+            if (!file.name.endsWith('.js')) {
+                log(`Rejected file: ${file.name}. Only raw .js scripts are accepted.`, 'error');
+                alert("Incorrect file type! Please provide a raw JavaScript file (.js) like wt.js or wt.obf.js.");
+                return;
+            }
+
+            log(`Saline Sample loaded: ${file.name} (${file.size} Bytes)`, 'info');
+            
+            // UI Transition: Hide dropzone, Show machine
+            dropzone.classList.add('hidden');
+            machineWrapper.classList.add('active');
+            resultPanel.classList.remove('visible');
+            
+            const reader = new FileReader();
+            
+            reader.onload = function(e) {
+                let fileText = e.target.result;
+                
+                // Stage-based animation workflow triggers
+                setTimeout(() => {
+                    statusText.textContent = "Evaporating saltwater & filtering impurities...";
+                    log("Disabling Javascript self-defense loops...", "info");
+                    
+                    // Bypassing obfuscator self-defense checks
+                    let cleanCode = fileText;
+                    cleanCode = cleanCode.replace(/a0_0x279411\(\);/g, '// disabled self-defense 1');
+                    cleanCode = cleanCode.replace(/a0_389ebf\(\);/g, '// disabled self-defense 2');
+                    cleanCode = cleanCode.replace(/(var\s+([a-zA-Z0-9_]+)\s*=\s*[a-zA-Z0-9_]+\(this\s*,\s*function\s*\([\s\S]*?\)\s*;\s*)\2\(\)\s*;/g, '$1 // disabled generic self-defense');
+                    cleanCode = cleanCode.replace(/function\s+_sha256\s*\(/g, 'function _sha256_original(');
+
+                    setTimeout(() => {
+                        statusText.textContent = "Purifying and crystallizing salt molecules...";
+                        log("Evaluating sandboxed token generation script...", "info");
+
+                        try {
+                            const runner = new Function('window', 'navigator', '_sha256', `
+                                try {
+                                    ${cleanCode}
+                                    if (typeof generateWT === 'function') {
+                                        return generateWT('TEST');
+                                    }
+                                    throw new Error('Could not find generateWT token routine.');
+                                } catch (err) {
+                                    return "ERROR::" + err.message;
+                                }
+                            `);
+
+                            const mockWindow = {
+                                Date: { now: Date.now },
+                                Math: Math
+                            };
+                            const mockNavigator = {
+                                userAgent: "Mozilla/5.0",
+                                language: "en-US"
+                            };
+                            const mockSha256 = function(data) {
+                                return data; // Mock SHA256 to extract raw string directly
+                            };
+
+                            const result = runner(mockWindow, mockNavigator, mockSha256);
+                            
+                            if (result && result.startsWith("ERROR::")) {
+                                throw new Error(result.substring(7));
+                            }
+
+                            setTimeout(() => {
+                                if (result && typeof result === 'string') {
+                                    const parts = result.split('::');
+                                    if (parts.length >= 5) {
+                                        const salt = parts[parts.length - 1];
+                                        
+                                        log(`Success: Decrypted pure salt code [${salt}]`);
+                                        statusText.textContent = "Crystallization complete!";
+                                        
+                                        // Final output display
+                                        saltDisplay.textContent = salt;
+                                        machineWrapper.classList.remove('active');
+                                        dropzone.classList.remove('hidden');
+                                        resultPanel.classList.add('visible');
+                                        return;
+                                    }
+                                }
+                                throw new Error("Could not parse GoFile token signature.");
+
+                            }, 1200); // Stage 3 delay
+
+                        } catch (err) {
+                            log(`Extraction Failed: ${err.message}`, 'error');
+                            statusText.textContent = "Filter clogged! Extraction failed.";
+                            setTimeout(() => {
+                                machineWrapper.classList.remove('active');
+                                dropzone.classList.remove('hidden');
+                            }, 2000);
+                        }
+                    }, 1200); // Stage 2 delay
+                }, 1000); // Stage 1 delay
+            };
+            
+            reader.readAsText(file);
+        }
+    </script>
+</body>
+</html>

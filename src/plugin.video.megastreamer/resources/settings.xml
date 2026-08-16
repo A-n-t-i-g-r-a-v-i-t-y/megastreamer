@@ -1,0 +1,737 @@
+<?xml version="1.0" ?>
+<settings version="1">
+    <section id="plugin.video.megastreamer">
+        <category id="general" label="30001">
+            <group id="1" label="30001">
+                <setting id="webaddress" label="30002" type="string">
+                    <level>0</level>
+                    <default>127.0.0.1</default>
+                    <constraints>
+                        <allowempty>false</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30002</heading>
+                    </control>
+                </setting>
+                <setting id="minport" label="30003" type="integer">
+                    <level>0</level>
+                    <default>50000</default>
+                    <constraints>
+                        <minimum>1024</minimum>
+                        <step>1</step>
+                        <maximum>65535</maximum>
+                    </constraints>
+                    <control type="edit" format="integer">
+                        <heading>30003</heading>
+                    </control>
+                </setting>
+                <setting id="maxport" label="30004" type="integer">
+                    <level>0</level>
+                    <default>60000</default>
+                    <constraints>
+                        <minimum>1024</minimum>
+                        <step>1</step>
+                        <maximum>65535</maximum>
+                    </constraints>
+                    <control type="edit" format="integer">
+                        <heading>30004</heading>
+                    </control>
+                </setting>
+            </group>
+
+            <group id="8" label="30050">
+                <setting id="obfuscate_traffic" label="30051" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="cloudflare_worker_url" label="30052" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30052</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="obfuscate_traffic">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="force_worker" label="30053" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                    <dependencies>
+                        <dependency type="visible" setting="obfuscate_traffic">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="cache_size" label="30070" type="integer">
+                    <level>0</level>
+                    <default>100</default>
+                    <constraints>
+                        <minimum>0</minimum>
+                        <step>50</step>
+                        <maximum>500</maximum>
+                    </constraints>
+                    <control type="slider" format="integer">
+                        <heading>30071</heading>
+                    </control>
+                </setting>
+            </group>
+
+            <group id="9" label="30100">
+                <setting id="bookmarks" label="30101" type="boolean">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="bookmarks_auto" label="30102" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                    <dependencies>
+                        <dependency type="enable" setting="bookmarks">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+            </group>
+        </category>
+        
+        <category id="accounts" label="30009">
+            <group id="2" label="30009">
+                <setting id="streaming_account" label="30016" type="string">
+                    <level>0</level>
+                    <default>1</default>
+                    <constraints>
+                        <options>
+                            <option label="30011">1</option>
+                            <option label="30012">2</option>
+                            <option label="30013">3</option>
+                            <option label="30014">4</option>
+                            <option label="30015">5</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string">
+                        <heading>30016</heading>
+                    </control>
+                </setting>
+            </group>
+
+            <group id="3" label="30011">
+                <!-- Account Slot 1 -->
+                <setting id="megaenabled" label="30075" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="meganame" label="30076" type="string">
+                    <level>0</level>
+                    <default>Account 1</default>
+                    <constraints>
+                        <allowempty>false</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30076</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="megaemail" label="30006" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30006</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="megapassword" label="30007" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30007</heading>
+                        <option>hidden</option>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+            </group>
+
+            <group id="4" label="30012">
+                <!-- Account Slot 2 -->
+                <setting id="megaenabled_2" label="30075" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="meganame_2" label="30076" type="string">
+                    <level>0</level>
+                    <default>Account 2</default>
+                    <constraints>
+                        <allowempty>false</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30076</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_2">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="megaemail_2" label="30006" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30006</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_2">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="megapassword_2" label="30007" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30007</heading>
+                        <option>hidden</option>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_2">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+            </group>
+
+            <group id="5" label="30013">
+                <!-- Account Slot 3 -->
+                <setting id="megaenabled_3" label="30075" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="meganame_3" label="30076" type="string">
+                    <level>0</level>
+                    <default>Account 3</default>
+                    <constraints>
+                        <allowempty>false</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30076</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_3">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="megaemail_3" label="30006" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30006</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_3">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="megapassword_3" label="30007" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30007</heading>
+                        <option>hidden</option>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_3">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+            </group>
+
+            <group id="6" label="30014">
+                <!-- Account Slot 4 -->
+                <setting id="megaenabled_4" label="30075" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="meganame_4" label="30076" type="string">
+                    <level>0</level>
+                    <default>Account 4</default>
+                    <constraints>
+                        <allowempty>false</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30076</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_4">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="megaemail_4" label="30006" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30006</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_4">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="megapassword_4" label="30007" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30007</heading>
+                        <option>hidden</option>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_4">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+            </group>
+
+            <group id="7" label="30015">
+                <!-- Account Slot 5 -->
+                <setting id="megaenabled_5" label="30075" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="meganame_5" label="30076" type="string">
+                    <level>0</level>
+                    <default>Account 5</default>
+                    <constraints>
+                        <allowempty>false</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30076</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_5">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="megaemail_5" label="30006" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30006</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_5">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="megapassword_5" label="30007" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30007</heading>
+                        <option>hidden</option>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="megaenabled_5">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+            </group>
+        </category>
+
+        <category id="gdrive" label="30060">
+            <group id="4" label="30060">
+                <setting id="gdrive_enabled" label="30061" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="gdrive_client_id" label="30062" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30062</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="gdrive_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="gdrive_client_secret" label="30063" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30063</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="gdrive_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="gdrive_connect" label="30064" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=connect_gdrive)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="gdrive_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="gdrive_disconnect" label="30065" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=disconnect_gdrive)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="gdrive_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+            </group>
+        </category>
+
+        <category id="gofile" label="30122">
+            <group id="15" label="30122">
+                <setting id="gofile_enabled" label="30123" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="gofile_token" label="30121" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30120</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="gofile_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="gofile_salt" label="30128" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30128</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="gofile_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="active_gofile_salt" label="Active GoFile Salt (Read-Only)" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <control type="edit" format="string">
+                        <heading>Active GoFile Salt (Read-Only)</heading>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="gofile_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                        <dependency type="enable" setting="gofile_enabled">
+                            <condition operator="is" value="false" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+            </group>
+        </category>
+
+
+        <category id="debrid" label="30080">
+            <!-- Real-Debrid -->
+            <group id="10" label="Real-Debrid">
+                <setting id="realdebrid_enabled" label="30081" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="realdebrid_connect" label="30086" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=connect_debrid&amp;service=realdebrid)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="realdebrid_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="realdebrid_disconnect" label="30087" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=disconnect_debrid&amp;service=realdebrid)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="realdebrid_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="realdebrid_username" label="Username" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <control type="edit" format="string">
+                        <option>hidden</option>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="realdebrid_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="realdebrid_token" type="string" default="">
+                    <level>4</level>
+                </setting>
+                <setting id="realdebrid_client_id" type="string" default="">
+                    <level>4</level>
+                </setting>
+                <setting id="realdebrid_secret" type="string" default="">
+                    <level>4</level>
+                </setting>
+                <setting id="realdebrid_refresh" type="string" default="">
+                    <level>4</level>
+                </setting>
+            </group>
+
+            <!-- Premiumize.me -->
+            <group id="11" label="Premiumize.me">
+                <setting id="premiumize_enabled" label="30082" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="premiumize_connect" label="30086" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=connect_debrid&amp;service=premiumize)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="premiumize_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="premiumize_disconnect" label="30087" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=disconnect_debrid&amp;service=premiumize)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="premiumize_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="premiumize_username" label="Username" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <control type="edit" format="string">
+                        <option>hidden</option>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="premiumize_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="premiumize_token" type="string" default="">
+                    <level>4</level>
+                </setting>
+            </group>
+
+            <!-- AllDebrid -->
+            <group id="12" label="AllDebrid">
+                <setting id="alldebrid_enabled" label="30083" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="alldebrid_connect" label="30086" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=connect_debrid&amp;service=alldebrid)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="alldebrid_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="alldebrid_disconnect" label="30087" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=disconnect_debrid&amp;service=alldebrid)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="alldebrid_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="alldebrid_username" label="Username" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <control type="edit" format="string">
+                        <option>hidden</option>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="alldebrid_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="alldebrid_token" type="string" default="">
+                    <level>4</level>
+                </setting>
+            </group>
+
+            <!-- EasyDebrid -->
+            <group id="13" label="EasyDebrid">
+                <setting id="easydebrid_enabled" label="30084" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="easydebrid_connect" label="30086" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=connect_debrid&amp;service=easydebrid)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="easydebrid_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="easydebrid_disconnect" label="30087" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=disconnect_debrid&amp;service=easydebrid)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="easydebrid_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="easydebrid_username" label="Username" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <control type="edit" format="string">
+                        <option>hidden</option>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="easydebrid_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="easydebrid_token" type="string" default="">
+                    <level>4</level>
+                </setting>
+            </group>
+
+            <!-- Offcloud -->
+            <group id="14" label="Offcloud">
+                <setting id="offcloud_enabled" label="30085" type="boolean">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="offcloud_connect" label="30086" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=connect_debrid&amp;service=offcloud)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="offcloud_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="offcloud_disconnect" label="30087" type="action" action="RunPlugin(plugin://plugin.video.megastreamer/?action=disconnect_debrid&amp;service=offcloud)">
+                    <level>0</level>
+                    <control type="button" />
+                    <dependencies>
+                        <dependency type="visible" setting="offcloud_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="offcloud_username" label="Username" type="string">
+                    <level>0</level>
+                    <default></default>
+                    <control type="edit" format="string">
+                        <option>hidden</option>
+                    </control>
+                    <dependencies>
+                        <dependency type="visible" setting="offcloud_enabled">
+                            <condition operator="is" value="true" />
+                        </dependency>
+                    </dependencies>
+                </setting>
+                <setting id="offcloud_token" type="string" default="">
+                    <level>4</level>
+                </setting>
+            </group>
+        </category>
+    </section>
+</settings>
