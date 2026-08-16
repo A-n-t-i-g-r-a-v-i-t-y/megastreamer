@@ -26,17 +26,34 @@ import urllib.request
 
 
 def get_private_subtitle_streams(client, files, video_handle, folder_handle=None):
+    subtitle_nodes = find_sidecar_subtitles(files, video_handle)
     streams = []
-    for node in find_sidecar_subtitles(files, video_handle):
-        handle = node["h"]
-        link = client.get_download_link(handle, folder_handle=folder_handle)
-        streams.append({
-            "direct_url": link["g"],
-            "key_hex": struct.pack('!4I', *node['k']).hex(),
-            "iv_hex": struct.pack('!4I', *node['iv']).hex(),
-            "size": link["s"],
-            "name": node["a"]["n"],
-        })
+    progress = None
+    if subtitle_nodes:
+        progress = xbmcgui.DialogProgress()
+        progress.create("MegaStreamer", "Preparing video and subtitles...")
+    try:
+        total = len(subtitle_nodes)
+        for position, node in enumerate(subtitle_nodes, start=1):
+            if progress:
+                progress.update(
+                    int((position - 1) * 100 / total),
+                    f"Preparing video and subtitles ({position}/{total})..."
+                )
+            handle = node["h"]
+            link = client.get_download_link(handle, folder_handle=folder_handle)
+            streams.append({
+                "direct_url": link["g"],
+                "key_hex": struct.pack('!4I', *node['k']).hex(),
+                "iv_hex": struct.pack('!4I', *node['iv']).hex(),
+                "size": link["s"],
+                "name": node["a"]["n"],
+            })
+        if progress:
+            progress.update(100, "Starting playback...")
+    finally:
+        if progress:
+            progress.close()
     return streams
 
 HTML_TEMPLATE = """<!DOCTYPE html>
@@ -1166,7 +1183,6 @@ if __name__ == "__main__":
                 window.setProperty("megastreamer.resume_offset", str(offset))
 
             listitem = xbmcgui.ListItem(filename)
-            xbmc.executebuiltin("ActivateWindow(busydialog)")
             subtitles = get_private_subtitle_streams(client, files, file_id)
             init_and_play_private(
                 direct_url=direct_link_data['g'],
@@ -1527,7 +1543,6 @@ if __name__ == "__main__":
                     window.setProperty("megastreamer.resume_offset", str(offset))
 
                 listitem = xbmcgui.ListItem(filename)
-                xbmc.executebuiltin("ActivateWindow(busydialog)")
                 subtitles = get_private_subtitle_streams(client, files, file_id, folder_handle=folder_id)
                 init_and_play_private(
                     direct_url=direct_link_data['g'],
