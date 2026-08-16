@@ -64,11 +64,11 @@ def _private_decrypt_url(port, stream):
 
 
 def init_and_play_private(direct_url, key_hex, iv_hex, size, name, listitem, plugin_handle, subtitles=None):
-    xbmc.executebuiltin("Dialog.Close(busydialog)")
     addon = xbmcaddon.Addon(id="plugin.video.megastreamer")
 
     port = get_service_port(addon)
     if not port:
+        xbmc.executebuiltin("Dialog.Close(busydialog)")
         xbmcgui.Dialog().notification("MegaStreamer", "Streaming-Service nicht aktiv.", xbmcgui.NOTIFICATION_ERROR, 5000)
         return
 
@@ -83,6 +83,7 @@ def init_and_play_private(direct_url, key_hex, iv_hex, size, name, listitem, plu
     if subtitles:
         listitem.setSubtitles([_private_decrypt_url(port, subtitle) for subtitle in subtitles])
     listitem.setPath(url)
+    xbmc.executebuiltin("Dialog.Close(busydialog)")
     xbmcplugin.setResolvedUrl(plugin_handle, True, listitem)
 
 

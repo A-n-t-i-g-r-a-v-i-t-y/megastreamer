@@ -1166,6 +1166,7 @@ if __name__ == "__main__":
                 window.setProperty("megastreamer.resume_offset", str(offset))
 
             listitem = xbmcgui.ListItem(filename)
+            xbmc.executebuiltin("ActivateWindow(busydialog)")
             subtitles = get_private_subtitle_streams(client, files, file_id)
             init_and_play_private(
                 direct_url=direct_link_data['g'],
@@ -1526,6 +1527,7 @@ if __name__ == "__main__":
                     window.setProperty("megastreamer.resume_offset", str(offset))
 
                 listitem = xbmcgui.ListItem(filename)
+                xbmc.executebuiltin("ActivateWindow(busydialog)")
                 subtitles = get_private_subtitle_streams(client, files, file_id, folder_handle=folder_id)
                 init_and_play_private(
                     direct_url=direct_link_data['g'],
